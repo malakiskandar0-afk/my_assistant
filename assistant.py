@@ -1,4 +1,5 @@
-# Task 2 Commit 1: JSON schema response format
+# Task 2 Commit 2: JSON object response format
+
 # ── Imports ──────────────────────────────────────────────
 import os
 import json
@@ -35,36 +36,7 @@ def chat(user_message):
 
     response = client.chat.completions.create(
         model="gpt-4o-mini",
-        response_format={
-    "type": "json_schema",
-    "json_schema": {
-        "name": "assistant_response",
-        "schema": {
-            "type": "object",
-            "properties": {
-    "reply": {"type": "string"},
-    "topic": {"type": "string"},
-    "confidence": {"type": "number"},
-    "difficulty": {"type": "string"},
-    "example": {"type": "string"},
-    "follow_up_question": {"type": "string"},
-"next_step": {"type": "string"}
-},
-"required": [
-    "reply",
-    "topic",
-    "confidence",
-    "difficulty",
-    "example",
-    "follow_up_question",
-    "next_step"
-],
-            "additionalProperties": False
-        },
-        "strict": True
-    }
-},
-      #  max_tokens=50,
+        response_format={"type": "json_object"},
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             *conversation_history
