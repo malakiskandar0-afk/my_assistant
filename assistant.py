@@ -1,3 +1,4 @@
+# Task 2 Commit 1: JSON schema response format
 # ── Imports ──────────────────────────────────────────────
 import os
 import json
