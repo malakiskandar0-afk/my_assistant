@@ -7,20 +7,16 @@ load_dotenv()
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 messages = [
-    {
-        "role": "system",
-        "content": "You are a helpful assistant."
-    },
-    {
-        "role": "user",
-        "content": "Answer like a dramatic movie villain. What is the capital of France?"
-    }
+    {"role": "system", "content": "You are a helpful assistant."},
+    {"role": "user", "content": "Invent a name for a coffee shop."}
 ]
 
-response = client.chat.completions.create(
-    model="gpt-4o-mini",
-    messages=messages,
-    temperature=0.7
-)
-
-print(response.choices[0].message.content)
+print("Temperature 2:")
+for i in range(3):
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=messages,
+        temperature=2,
+        max_tokens=50
+    )
+    print(response.choices[0].message.content)
