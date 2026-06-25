@@ -38,3 +38,6 @@ Showing examples helps the model recognize the pattern and continue using it for
 This technique is called few-shot prompting. It is different from zero-shot prompting because zero-shot only gives the task, while few-shot provides examples before asking the real question.
 
 ## Stretch Challenge
+I created a flashcard generator that combines everything I learned in this lab.
+
+I used a system message to make the assistant act like a friendly study tutor. I used few-shot prompting by showing two example flashcards before asking for a new topic. I set the temperature to 0 so the same topic always produces a consistent flashcard. I also set max_tokens to 150 so the flashcard has enough space to finish without being cut off.
