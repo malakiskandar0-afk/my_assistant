@@ -29,5 +29,12 @@ I then increased max_tokens until the response completed naturally. This time th
 Limiting max_tokens is useful because it helps control API costs, improves response speed, and prevents unnecessarily long outputs.
 
 ## Challenge 4 — Few-Shot Prompting
+Few-shot prompting teaches the model by showing examples instead of explaining what to do.
+
+I added example conversations using the user and assistant message roles. The assistant learned the pattern from the examples and followed the same format for a new word without being told the format.
+
+Showing examples helps the model recognize the pattern and continue using it for similar inputs.
+
+This technique is called few-shot prompting. It is different from zero-shot prompting because zero-shot only gives the task, while few-shot provides examples before asking the real question.
 
 ## Stretch Challenge
