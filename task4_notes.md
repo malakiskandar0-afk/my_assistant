@@ -98,3 +98,12 @@ At temperature 1.2, the responses became more creative and more different from e
 The JSON structure did not break during my temperature tests. All required fields were still included, and the finish_reason was `stop`.
 
 Temperature affected the content because it controls how random or creative the model is. However, the schema shape stayed the same because the `response_format` forced the model to return the required JSON structure.
+
+## Challenge 4 - Max Tokens Experiments
+At `max_tokens = 50`, the response was cut off and the JSON became incomplete. The program showed a `JSONDecodeError` because the JSON stopped mid-structure before it could be parsed.
+
+At `max_tokens = 300`, the model successfully returned the complete JSON response. All required fields were included, and the `finish_reason` was `stop`, indicating the response finished normally.
+
+At `max_tokens = 900`, the program also returned the complete JSON response. The output was similar to the `300` token test, but the larger limit provided more room for the model if a longer itinerary was needed. The `finish_reason` was `stop`.
+
+These experiments showed that `max_tokens` controls the maximum length of the model's response. If the limit is too low, the response may be cut off before the JSON is complete, causing parsing errors. When the limit is large enough, the model can finish generating the full structured response successfully.
