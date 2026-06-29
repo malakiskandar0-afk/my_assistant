@@ -55,7 +55,7 @@ user_prompt = f"Create a {number_of_days}-day travel itinerary for {destination}
 
 response = client.chat.completions.create(
     model="gpt-4o-mini",
-    temperature=0.7,
+    temperature=1.2,
     max_tokens=900,
     messages=[
         {"role": "system", "content": "You are a travel planner. Always return valid JSON that matches the required schema."},
