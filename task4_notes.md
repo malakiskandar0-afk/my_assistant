@@ -100,6 +100,7 @@ The JSON structure did not break during my temperature tests. All required field
 Temperature affected the content because it controls how random or creative the model is. However, the schema shape stayed the same because the `response_format` forced the model to return the required JSON structure.
 
 ## Challenge 4 - Max Tokens Experiments
+
 At `max_tokens = 50`, the response was cut off and the JSON became incomplete. The program showed a `JSONDecodeError` because the JSON stopped mid-structure before it could be parsed.
 
 At `max_tokens = 300`, the model successfully returned the complete JSON response. All required fields were included, and the `finish_reason` was `stop`, indicating the response finished normally.
@@ -107,3 +108,15 @@ At `max_tokens = 300`, the model successfully returned the complete JSON respons
 At `max_tokens = 900`, the program also returned the complete JSON response. The output was similar to the `300` token test, but the larger limit provided more room for the model if a longer itinerary was needed. The `finish_reason` was `stop`.
 
 These experiments showed that `max_tokens` controls the maximum length of the model's response. If the limit is too low, the response may be cut off before the JSON is complete, causing parsing errors. When the limit is large enough, the model can finish generating the full structured response successfully.
+
+## Challenge 5 - Best Combination
+
+For a real Travel Planner feature, I would choose `temperature = 0.7` and `max_tokens = 900`.
+
+I chose `temperature = 0.7` because it gives the itinerary enough creativity and variation without making the output feel too random or unreliable.
+
+I chose `max_tokens = 900` because the lower value of 50 caused the JSON to be cut off, while 300 and 900 both worked. I would choose 900 to give the model enough space for longer itineraries or more detailed travel tips.
+
+The best combination was `temperature = 0.7` with `max_tokens = 900` because it produced a complete response while still allowing the activities and tips to feel useful and creative.
+
+If a user complained that the itineraries are all the same, I would increase the temperature slightly. If a user complained that the output is always cut off, I would increase `max_tokens`.
