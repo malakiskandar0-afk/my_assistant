@@ -48,6 +48,36 @@ TRAVEL_SCHEMA = {
     ]
 }
 
+
+def validate_itinerary(data):
+    required_fields = [
+        "destination",
+        "number_of_days",
+        "daily_activities",
+        "estimated_budget",
+        "travel_tips"
+    ]
+
+    for field in required_fields:
+        if field not in data:
+            raise ValueError(f"Missing required field: {field}")
+
+    if not isinstance(data["destination"], str):
+        raise ValueError("destination must be a string")
+
+    if not isinstance(data["number_of_days"], int):
+        raise ValueError("number_of_days must be an integer")
+
+    if not isinstance(data["daily_activities"], list):
+        raise ValueError("daily_activities must be a list")
+
+    if not isinstance(data["estimated_budget"], dict):
+        raise ValueError("estimated_budget must be an object")
+
+    if not isinstance(data["travel_tips"], list):
+        raise ValueError("travel_tips must be a list")
+
+
 while True:
     destination = input("Enter destination: ").strip()
 
@@ -92,6 +122,8 @@ response = client.chat.completions.create(
 )
 
 result = json.loads(response.choices[0].message.content)
+
+validate_itinerary(result)
 
 print("\nDestination:", result["destination"])
 print("Number of days:", result["number_of_days"])
