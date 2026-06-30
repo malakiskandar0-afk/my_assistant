@@ -41,3 +41,17 @@ This technique is called few-shot prompting. It is different from zero-shot prom
 I created a flashcard generator that combines everything I learned in this lab.
 
 I used a system message to make the assistant act like a friendly study tutor. I used few-shot prompting by showing two example flashcards before asking for a new topic. I set the temperature to 0 so the same topic always produces a consistent flashcard. I also set max_tokens to 150 so the flashcard has enough space to finish without being cut off.
+
+# Practical Task 5 – Validation & Error Handling
+
+## Challenge 1 – Validate the Human Before the API Does
+
+### Validation Rules
+- The destination must not be empty or contain only numbers.
+- The number of days must be a whole number between 1 and 30.
+
+### Before This Challenge
+If the user entered text such as "abc" for the number of days, the program crashed with a ValueError because Python attempted to convert the input into an integer using `int()`. If the destination was left empty, the empty value was sent directly to the API without any validation.
+
+### After This Challenge
+The program now validates both user inputs before making the API request. Invalid destinations (empty or only numbers) and invalid day values (non-numeric, less than 1, or greater than 30) display clear error messages and repeatedly prompt the user until valid input is entered.
