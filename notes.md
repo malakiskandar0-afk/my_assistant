@@ -55,3 +55,18 @@ If the user entered text such as "abc" for the number of days, the program crash
 
 ### After This Challenge
 The program now validates both user inputs before making the API request. Invalid destinations (empty or only numbers) and invalid day values (non-numeric, less than 1, or greater than 30) display clear error messages and repeatedly prompt the user until valid input is entered.
+
+## Challenge 2 – Don't Trust Valid JSON Either
+
+### Approach Used
+I used manual validation with if statements and isinstance() checks because the program is small and only needs to validate a few fields. This approach is simple, easy to understand, and does not require any external libraries.
+
+### Validation Checks
+- destination must exist and be a string.
+- number_of_days must exist and be an integer.
+- daily_activities must exist and be a list.
+- estimated_budget must exist and be an object (dictionary).
+- travel_tips must exist and be a list.
+
+### Test Performed
+I created a validation function called `validate_itinerary()` that checks the JSON before the itinerary is printed. If any required field is missing or has the wrong data type, the function raises a `ValueError` instead of allowing invalid data to be used.
