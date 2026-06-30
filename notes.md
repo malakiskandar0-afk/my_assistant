@@ -70,3 +70,20 @@ I used manual validation with if statements and isinstance() checks because the 
 
 ### Test Performed
 I created a validation function called `validate_itinerary()` that checks the JSON before the itinerary is printed. If any required field is missing or has the wrong data type, the function raises a `ValueError` instead of allowing invalid data to be used.
+
+## Challenge 3 – Handle the API Saying No
+
+### Exception Types Handled
+- AuthenticationError
+- RateLimitError
+- APIConnectionError
+- BadRequestError
+
+### How I Triggered a Failure
+To trigger an AuthenticationError, I temporarily replaced my OpenAI API key in the .env file with an invalid value ("abc"). When I ran the program, it displayed a friendly error message instead of crashing. After testing, I restored the original API key.
+
+### Program Behavior Before This Challenge
+If the API request failed, the program would terminate with a Python traceback that was difficult for the user to understand.
+
+### Program Behavior After This Challenge
+The program now catches specific OpenAI API exceptions and displays clear, user-friendly error messages instead of a raw traceback. Authentication errors, connection errors, rate limit errors, and bad request errors are each handled separately.
