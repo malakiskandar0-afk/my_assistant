@@ -1,6 +1,6 @@
 import os
 import json
-from openai import OpenAI
+from openai import OpenAI, AuthenticationError, RateLimitError, APIConnectionError, BadRequestError
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -104,22 +104,39 @@ while True:
 
 user_prompt = f"Create a {number_of_days}-day travel itinerary for {destination}."
 
-response = client.chat.completions.create(
-    model="gpt-4o-mini",
-    temperature=0.7,
-    max_tokens=900,
-    messages=[
-        {"role": "system", "content": "You are a travel planner. Always return valid JSON that matches the required schema."},
-        {"role": "user", "content": user_prompt}
-    ],
-    response_format={
-        "type": "json_schema",
-        "json_schema": {
-            "name": "travel_itinerary",
-            "schema": TRAVEL_SCHEMA
+try:
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        temperature=0.7,
+        max_tokens=900,
+        messages=[
+            {"role": "system", "content": "You are a travel planner. Always return valid JSON that matches the required schema."},
+            {"role": "user", "content": user_prompt}
+        ],
+        response_format={
+            "type": "json_schema",
+            "json_schema": {
+                "name": "travel_itinerary",
+                "schema": TRAVEL_SCHEMA
+            }
         }
-    }
-)
+    )
+
+except AuthenticationError:
+    print("Authentication failed. Please check your API key.")
+    exit()
+
+except RateLimitError:
+    print("Rate limit reached. Please wait a moment and try again.")
+    exit()
+
+except APIConnectionError:
+    print("Connection error. Please check your internet connection and try again.")
+    exit()
+
+except BadRequestError:
+    print("Bad request. Please check the request settings and try again.")
+    exit()
 
 result = json.loads(response.choices[0].message.content)
 
