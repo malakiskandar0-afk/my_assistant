@@ -48,8 +48,29 @@ TRAVEL_SCHEMA = {
     ]
 }
 
-destination = input("Enter destination: ")
-number_of_days = int(input("Enter number of days: "))
+while True:
+    destination = input("Enter destination: ").strip()
+
+    if destination == "":
+        print("Destination cannot be empty. Please try again.")
+    elif destination.isdigit():
+        print("Destination cannot be only numbers. Please enter a real place.")
+    else:
+        break
+
+while True:
+    try:
+        number_of_days = int(input("Enter number of days: "))
+
+        if number_of_days <= 0:
+            print("Number of days must be greater than 0.")
+        elif number_of_days > 30:
+            print("Number of days is too high. Please enter 30 or less.")
+        else:
+            break
+
+    except ValueError:
+        print("Please enter a valid number, like 3 or 7.")
 
 user_prompt = f"Create a {number_of_days}-day travel itinerary for {destination}."
 
