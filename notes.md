@@ -87,3 +87,19 @@ If the API request failed, the program would terminate with a Python traceback t
 
 ### Program Behavior After This Challenge
 The program now catches specific OpenAI API exceptions and displays clear, user-friendly error messages instead of a raw traceback. Authentication errors, connection errors, rate limit errors, and bad request errors are each handled separately.
+
+## Challenge 4 – Decide What Deserves a Retry
+
+### Retry Policy
+- Empty destination: No retry. The user must enter a valid destination.
+- Destination with only numbers: No retry. The user must enter a real place name.
+- Invalid number of days: No retry. The user must correct the input.
+- Missing itinerary field: No retry. The response is invalid and should not be trusted.
+- Wrong itinerary field type: No retry. The response is invalid and should not be trusted.
+- AuthenticationError: No retry. The API key must be fixed first.
+- BadRequestError: No retry. The request settings or code must be fixed first.
+- APIConnectionError: Retry automatically up to 3 times because connection issues may be temporary.
+- RateLimitError: Retry automatically up to 2 times after waiting because the API may become available again.
+
+### If Users Complained
+If users said the app retries forever, I would reduce the retry count first. If users said the app gives up too fast, I would increase the retry count before changing the rest of the policy.
