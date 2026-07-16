@@ -37,3 +37,19 @@ I sent the first story chunk to the `text-embedding-3-small` model. The API retu
 The individual numbers do not have a clear meaning by themselves. However, the full list can be compared with another embedding. Texts with similar meanings should have embeddings that are closer to each other, even when they use different wording.
 
 This will allow the program to create an embedding for the user's question and compare it with the embeddings of the story chunks to find the most relevant section.
+
+## Challenge 4: Finding the Right Piece
+
+After generating embeddings for all the story chunks, I created an embedding for the user's question and compared it with every chunk using cosine similarity.
+
+Cosine similarity measures how close two embeddings are based on their direction. A higher score means the question and the chunk are more similar in meaning.
+
+At first, I returned only the single highest-scoring chunk, but it selected a related paragraph instead of the exact paragraph containing the answer. I changed the search function to return the top five chunks instead.
+
+I tested the question:
+
+**"What did Elena do when she found Tomas in the tide pool?"**
+
+The correct paragraph appeared as Result 5. It explained that Elena found him face-down in the tide pool, dragged him above the waterline, and brought him inside.
+
+This test showed that the retrieval step was working, but it also showed that the highest similarity score does not always contain the exact answer. Returning several chunks gives the model more context and reduces the chance of missing the correct information.
