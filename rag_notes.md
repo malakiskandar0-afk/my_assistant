@@ -53,3 +53,28 @@ I tested the question:
 The correct paragraph appeared as Result 5. It explained that Elena found him face-down in the tide pool, dragged him above the waterline, and brought him inside.
 
 This test showed that the retrieval step was working, but it also showed that the highest similarity score does not always contain the exact answer. Returning several chunks gives the model more context and reduces the chance of missing the correct information.
+
+## Challenge 5: Wiring It Into the LLM
+
+For the final challenge, I connected the retrieval function to the language model as a tool called `search_story`.
+
+The tool takes the user's question as input and returns the five most relevant story chunks together with their similarity scores. The model is instructed to call this tool before answering and to use only the retrieved story content.
+
+The full process is:
+
+User asks a question  
+→ the question is sent to the model  
+→ the model calls the `search_story` tool  
+→ the program creates an embedding for the question  
+→ the question embedding is compared with all story chunk embeddings  
+→ the top matching chunks are returned to the model  
+→ the model reads the retrieved chunks  
+→ the model gives a final answer grounded in the story
+
+I tested the question:
+
+**"Who originally owned the compass?"**
+
+The model answered that the compass originally belonged to Henrik Voss, Elena's grandfather. This answer was supported by the retrieved sections of the story.
+
+The model is also told not to use outside knowledge or guess. If the retrieved sections do not contain the answer, it should say that the story does not provide that information.

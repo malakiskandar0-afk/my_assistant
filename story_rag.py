@@ -1,4 +1,5 @@
 import os
+import json
 import numpy as np
 from dotenv import load_dotenv
 from openai import OpenAI
@@ -67,29 +68,111 @@ def search_story(question, top_k=5):
             chunk_embedding
         )
 
-        scored_chunks.append((score, chunk))
+        scored_chunks.append(
+            {
+                "score": float(score),
+                "chunk": chunk
+            }
+        )
 
     scored_chunks.sort(
-        key=lambda item: item[0],
+        key=lambda item: item["score"],
         reverse=True
     )
 
     return scored_chunks[:top_k]
 
 
-question = "What did Elena do when she found Tomas in the tide pool?"
+tools = [
+    {
+        "type": "function",
+        "function": {
+            "name": "search_story",
+            "description": (
+                "Search the story for the sections most relevant "
+                "to the user's question."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "question": {
+                        "type": "string",
+                        "description": (
+                            "The user's question about the story."
+                        )
+                    }
+                },
+                "required": ["question"],
+                "additionalProperties": False
+            }
+        }
+    }
+]
 
-results = search_story(question)
 
-print("\nQuestion:")
-print(question)
+def answer_story_question(question):
+    messages = [
+        {
+            "role": "system",
+            "content": (
+                "You answer questions only using information retrieved "
+                "from the story. Use the search_story tool before answering. "
+                "Do not use outside knowledge or make up missing details. "
+                "If the retrieved story sections do not contain the answer, "
+                "say that the story does not provide that information."
+            )
+        },
+        {
+            "role": "user",
+            "content": question
+        }
+    ]
 
-print("\nTop matching chunks:")
+    first_response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=messages,
+        tools=tools,
+        tool_choice="required"
+    )
 
-for position, (score, chunk) in enumerate(
-    results,
-    start=1
-):
-    print(f"\n----- Result {position} -----")
-    print(f"Similarity score: {score}")
-    print(chunk)
+    assistant_message = first_response.choices[0].message
+
+    messages.append(assistant_message)
+
+    for tool_call in assistant_message.tool_calls:
+        if tool_call.function.name == "search_story":
+            arguments = json.loads(
+                tool_call.function.arguments
+            )
+
+            search_results = search_story(
+                arguments["question"]
+            )
+
+            tool_output = json.dumps(
+                search_results,
+                ensure_ascii=False
+            )
+
+            messages.append(
+                {
+                    "role": "tool",
+                    "tool_call_id": tool_call.id,
+                    "content": tool_output
+                }
+            )
+
+    final_response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=messages
+    )
+
+    return final_response.choices[0].message.content
+
+
+question = input("\nAsk a question about the story: ")
+
+answer = answer_story_question(question)
+
+print("\nAnswer:")
+print(answer)
