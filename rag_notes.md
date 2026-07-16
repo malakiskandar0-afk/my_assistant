@@ -15,3 +15,15 @@ I asked the question:
 **"Who rescued Tomas after the shipwreck?"**
 
 The model answered that **Elena Voss** rescued him by finding him on the rocks below the lighthouse and bringing him inside. The answer was correct because the whole story had been provided in the prompt.
+
+## Challenge 2: Breaking the Story into Searchable Pieces
+
+For this task, I decided to split the story into paragraphs because each paragraph usually describes one event, idea, or part of the story. This keeps related information together and makes it easier to search for the correct section later.
+
+There are different ways the story could be split, such as by sentence, by a fixed number of words, or by characters. I chose paragraphs because they are natural boundaries in the story and are less likely to separate important details.
+
+Splitting the story in the middle of a sentence could make the chunk confusing or incomplete. It could also separate a cause from its result, which might make it harder for the model to understand the meaning of that part.
+
+I did not use overlapping chunks for this story because the paragraphs already keep the events together clearly. However, overlap could be useful for a longer document where important information continues across different sections.
+
+After running the code, the story was split into 11 chunks. Each chunk represents one paragraph from the story. I believe this is a suitable size for this task because the chunks are not too large, but they still contain enough context to understand what is happening.
