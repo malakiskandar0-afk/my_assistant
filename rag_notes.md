@@ -27,3 +27,13 @@ Splitting the story in the middle of a sentence could make the chunk confusing o
 I did not use overlapping chunks for this story because the paragraphs already keep the events together clearly. However, overlap could be useful for a longer document where important information continues across different sections.
 
 After running the code, the story was split into 11 chunks. Each chunk represents one paragraph from the story. I believe this is a suitable size for this task because the chunks are not too large, but they still contain enough context to understand what is happening.
+
+## Challenge 3: Representing Meaning, Not Just Words
+
+After splitting the story into chunks, I needed a way to compare the meaning of the text instead of only matching exact words. For this, I used OpenAI's Embeddings API.
+
+I sent the first story chunk to the `text-embedding-3-small` model. The API returned a Python list containing 1536 decimal numbers. These numbers form an embedding, which is a numerical representation of the meaning of the text.
+
+The individual numbers do not have a clear meaning by themselves. However, the full list can be compared with another embedding. Texts with similar meanings should have embeddings that are closer to each other, even when they use different wording.
+
+This will allow the program to create an embedding for the user's question and compare it with the embeddings of the story chunks to find the most relevant section.
